@@ -1,0 +1,733 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #f8d69a;
+    --gold-light: #ffe9bc;
+    --night: #020817;
+}
+
+body {
+    overflow: hidden;
+    background: var(--night);
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.page {
+    position: fixed;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(ellipse at 50% 100%, #254b7a 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 35%, #142e56, transparent 55%),
+        linear-gradient(150deg, #020716, #081a35 55%, #020817);
+}
+
+.page.active {
+    display: flex;
+    animation: pageEnter 1.5s ease;
+}
+
+@keyframes pageEnter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* STARS */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 9px white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.7); }
+}
+
+/* CLOUDS */
+
+.cloud {
+    position: absolute;
+    width: 400px;
+    height: 100px;
+    background: #304c78;
+    filter: blur(35px);
+    opacity: .25;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: cloudMove 18s ease-in-out infinite alternate;
+}
+
+.cloud-one {
+    left: -120px;
+    bottom: 5%;
+}
+
+.cloud-two {
+    right: -120px;
+    bottom: 15%;
+    animation-delay: -8s;
+}
+
+@keyframes cloudMove {
+    to { transform: translateX(100px) translateY(-25px); }
+}
+
+/* PAGE 1 */
+
+.moon {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #d5e5ff 65%, #829bc2);
+    box-shadow: 0 0 50px #b9d4ff;
+    opacity: .9;
+}
+
+.blossoms {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #f5a9cb;
+    font-size: 50px;
+    letter-spacing: 10px;
+    opacity: .7;
+    transform: rotate(-15deg);
+}
+
+.greeting-card {
+    position: relative;
+    z-index: 3;
+    width: min(390px, 78vw);
+    height: 270px;
+
+    border: 2px solid rgba(255, 212, 145, .85);
+    border-radius: 8px;
+
+    background:
+        linear-gradient(135deg,
+        rgba(28, 53, 85, .75),
+        rgba(5, 15, 35, .82));
+
+    box-shadow:
+        0 0 35px rgba(255, 195, 105, .35),
+        inset 0 0 35px rgba(255,255,255,.05);
+
+    transform: rotate(-5deg);
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(-2deg); }
+}
+
+.card-content {
+    position: absolute;
+    right: 25px;
+    top: 35px;
+    text-align: center;
+}
+
+.card-content h1 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold);
+    font-size: 55px;
+    line-height: 1.05;
+    text-shadow: 0 0 15px #e7b66f;
+}
+
+.card-content .heart {
+    color: var(--gold);
+    font-size: 43px;
+    margin: 7px;
+}
+
+.card-content p {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold-light);
+    font-size: 22px;
+}
+
+.gold-ribbon {
+    position: absolute;
+    left: 35px;
+    top: 0;
+    height: 100%;
+    width: 36px;
+    background: linear-gradient(
+        90deg, #a66b35, #ffe3a6, #bd8547
+    );
+    box-shadow: 0 0 12px #e9b66b;
+}
+
+.bow {
+    position: absolute;
+    left: -22px;
+    top: 18px;
+    font-size: 65px;
+    filter: drop-shadow(0 0 8px #e5ae62);
+}
+
+.orbit {
+    position: absolute;
+    border: 2px solid transparent;
+    border-top-color: #ffda91;
+    border-bottom-color: #ffda91;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orbit-one {
+    width: 125%;
+    height: 70%;
+    left: -12%;
+    top: 15%;
+    transform: rotate(-12deg);
+    filter: drop-shadow(0 0 7px #f8c878);
+}
+
+.orbit-two {
+    width: 110%;
+    height: 95%;
+    left: -5%;
+    top: 0;
+    transform: rotate(25deg);
+    opacity: .5;
+}
+
+.gold-button {
+    position: relative;
+    z-index: 4;
+    padding: 12px 28px;
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    background: rgba(4, 13, 29, .8);
+    color: var(--gold-light);
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255, 196, 112, .2);
+    transition: .4s;
+}
+
+.gold-button:hover {
+    background: var(--gold);
+    color: #071329;
+    box-shadow: 0 0 30px var(--gold);
+    transform: scale(1.05);
+}
+
+#openCard {
+    position: absolute;
+    bottom: 12%;
+}
+
+/* PAGE 2 */
+
+.lantern-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.small-lantern {
+    position: absolute;
+    bottom: -100px;
+    width: 20px;
+    height: 29px;
+    border-radius: 40% 40% 30% 30%;
+
+    background: linear-gradient(
+        90deg, #a34c21, #ffcf85, #a34c21
+    );
+
+    box-shadow: 0 0 18px #ffad55;
+
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(-8deg);
+        opacity: 0;
+    }
+
+    15% { opacity: .9; }
+
+    to {
+        transform: translateY(-120vh) rotate(12deg);
+        opacity: 0;
+    }
+}
+
+.lantern-scene {
+    position: relative;
+    z-index: 3;
+    width: 180px;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 700px;
+}
+
+.main-lantern {
+    position: relative;
+    width: 135px;
+    height: 185px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    animation: lanternRotate 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px #ffb354);
+}
+
+@keyframes lanternRotate {
+    0%, 100% { transform: rotateY(0deg) rotate(-3deg); }
+    50% { transform: rotateY(180deg) rotate(3deg); }
+}
+
+.lantern-body {
+    position: absolute;
+    inset: 12px 8px 15px;
+
+    background:
+        linear-gradient(
+        90deg,
+        #843f20,
+        #dc8744,
+        #ffce85,
+        #db8842,
+        #843f20
+        );
+
+    clip-path: polygon(
+        20% 0, 80% 0, 100% 20%,
+        90% 85%, 50% 100%, 10% 85%, 0 20%
+    );
+
+    box-shadow: inset 0 0 25px #ffe1a1;
+}
+
+.lantern-body span {
+    position: absolute;
+    top: 35%;
+    left: 35%;
+    font-size: 48px;
+    color: #fff1bd;
+    text-shadow: 0 0 20px white;
+}
+
+.lantern-roof {
+    position: absolute;
+    top: 5px;
+    left: 20px;
+    width: 95px;
+    height: 12px;
+    background: #e4a45e;
+    border-radius: 50%;
+}
+
+.lantern-bottom {
+    position: absolute;
+    bottom: 5px;
+    left: 20px;
+    width: 95px;
+    height: 9px;
+    border-radius: 50%;
+    background: #e8a65c;
+}
+
+.lantern-flame {
+    position: absolute;
+    bottom: 10px;
+    left: 62px;
+    width: 12px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff4a9;
+    box-shadow: 0 0 25px 10px #ffad4c;
+    animation: flame 1s infinite alternate;
+}
+
+@keyframes flame {
+    to { transform: scale(.7); opacity: .6; }
+}
+
+.lantern-orbit {
+    position: absolute;
+    width: 250px;
+    height: 90px;
+    border: 2px solid #ffcb78;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 10px #ffb95f);
+}
+
+.orbit-a {
+    transform: rotate(-15deg);
+}
+
+.orbit-b {
+    transform: rotate(15deg);
+    opacity: .5;
+}
+
+.lantern-instruction {
+    position: absolute;
+    bottom: 10%;
+    text-align: center;
+    z-index: 5;
+}
+
+.lantern-instruction p {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold);
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+#lanternButton {
+    animation: gentleGlow 2s infinite alternate;
+}
+
+@keyframes gentleGlow {
+    to { box-shadow: 0 0 25px #ffc56f; }
+}
+
+/* PAGE 3 */
+
+.word-display {
+    position: absolute;
+    z-index: 5;
+    top: 8%;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(38px, 9vw, 65px);
+    color: var(--gold);
+    text-shadow: 0 0 22px #ffc76b;
+}
+
+.word {
+    animation: wordIn .8s ease both;
+}
+
+@keyframes wordIn {
+    from { transform: scale(0) rotate(-20deg); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.rocket-container {
+    position: absolute;
+    bottom: 13%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(30px, 9vw, 90px);
+    width: 100%;
+    z-index: 5;
+}
+
+.rocket {
+    position: relative;
+    width: 55px;
+    height: 150px;
+    border: none;
+    border-radius: 20px 20px 8px 8px;
+    cursor: pointer;
+    animation: rocketFloat 3s ease-in-out infinite;
+    transition: .4s;
+}
+
+.rocket:nth-child(2) { animation-delay: .5s; }
+.rocket:nth-child(3) { animation-delay: 1s; }
+
+.rocket:hover {
+    transform: translateY(-15px) scale(1.1);
+}
+
+.rocket-blue { background: repeating-linear-gradient(135deg,#163e79,#163e79 12px,#a8c9ed 13px,#163e79 20px); }
+.rocket-red { background: repeating-linear-gradient(135deg,#8c3035,#8c3035 12px,#f2b0a1 13px,#8c3035 20px); }
+.rocket-purple { background: repeating-linear-gradient(135deg,#56306f,#56306f 12px,#c89bdd 13px,#56306f 20px); }
+
+.rocket-head {
+    position: absolute;
+    top: -30px;
+    left: 3px;
+    width: 49px;
+    height: 42px;
+    background: inherit;
+    clip-path: polygon(50% 0,100% 100%,0 100%);
+}
+
+.rocket-body {
+    position: absolute;
+    top: 45px;
+    left: 15px;
+    color: #ffe2a4;
+    font-size: 25px;
+}
+
+.rocket-fire {
+    position: absolute;
+    bottom: -22px;
+    left: 20px;
+    width: 15px;
+    height: 30px;
+    background: linear-gradient(#fff4b0, #ff9933, transparent);
+    filter: blur(3px);
+    animation: rocketFlame .4s infinite alternate;
+}
+
+@keyframes rocketFloat {
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes rocketFlame {
+    to { transform: scaleY(.5); }
+}
+
+.rocket-instruction {
+    position: absolute;
+    bottom: 5%;
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold);
+    font-size: 20px;
+}
+
+/* FIREWORK BURST */
+
+.burst {
+    position: fixed;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    animation: particleBurst 1.4s ease-out forwards;
+    box-shadow: 0 0 10px currentColor;
+}
+
+@keyframes particleBurst {
+    to {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* MESSAGE CARD */
+
+.message-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 5, 18, .75);
+    backdrop-filter: blur(8px);
+}
+
+.message-overlay.show {
+    display: flex;
+    animation: pageEnter .5s ease;
+}
+
+.message-card {
+    position: relative;
+    width: min(470px, 95vw);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 40px 25px;
+    text-align: center;
+
+    background:
+        linear-gradient(145deg,
+        rgba(16, 40, 70, .97),
+        rgba(3, 12, 28, .98));
+
+    border: 1.5px solid #e4b875;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 35px rgba(245, 191, 113, .25),
+        inset 0 0 30px rgba(255,255,255,.04);
+
+    animation: messageEnter .7s ease;
+}
+
+@keyframes messageEnter {
+    from { transform: translateY(30px) scale(.9); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.message-card h2 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold);
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.message-divider {
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.message-card p {
+    font-size: 21px;
+    line-height: 1.65;
+    white-space: pre-line;
+    color: #f3e6d5;
+    margin-bottom: 25px;
+}
+
+.corner-decoration {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    font-size: 28px;
+    color: var(--gold);
+}
+
+/* FINAL PAGE */
+
+.final-page {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at center, #1c4779, #07162d 65%, #020817);
+}
+
+.final-page.show {
+    display: flex;
+    animation: pageEnter 2s ease;
+}
+
+.final-content {
+    position: relative;
+    z-index: 4;
+    padding: 25px;
+}
+
+.final-content h1 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold);
+    font-size: clamp(48px, 11vw, 82px);
+    text-shadow: 0 0 30px #ffc875;
+}
+
+.final-content h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #fff0d0;
+    font-size: clamp(25px, 6vw, 38px);
+    margin-top: 15px;
+}
+
+.final-content p {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold);
+    font-size: 25px;
+    margin: 25px 0;
+}
+
+.final-heart {
+    color: #ffcf83;
+    font-size: 50px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.3); }
+}
+
+.final-divider {
+    color: var(--gold);
+    margin-top: 20px;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .greeting-card {
+        width: 82vw;
+        height: 240px;
+    }
+
+    .card-content h1 {
+        font-size: 45px;
+    }
+
+    .gold-ribbon {
+        left: 20px;
+        width: 27px;
+    }
+
+    .bow {
+        left: -15px;
+        font-size: 45px;
+    }
+
+    .moon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .rocket {
+        width: 42px;
+        height: 120px;
+    }
+
+    .rocket-head {
+        left: 1px;
+        width: 40px;
+    }
+
+    .message-card {
+        padding: 32px 18px;
+    }
+
+    .message-card p {
+        font-size: 19px;
+    }
+
+}
